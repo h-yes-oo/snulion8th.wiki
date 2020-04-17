@@ -3,13 +3,9 @@
 
 오늘은 연습했던 Html, CSS를 활용해 간단한 인스타그램 페이지를 클로닝 해볼게요!
 
-그럼 먼저 원하는 위치에 html 파일을 만들어봅시다😊
+방금 practice-instagram 이라는 폴더에 index.html 이라는 파일을 만들어보았죠?
 
-우선 지난 번에 설치했던 vscode를 켠 다음, 지난 시간 복습차 터미널을 이용해서 바탕화면에 practice-instagram 이라는 폴더를 만들어 봅시다!
-
-<img width="494" alt="스크린샷 2020-04-14 오후 7 02 40" src="https://user-images.githubusercontent.com/48688233/79212410-8fb3e080-7e82-11ea-9976-fd5786e5ba97.png">
-
-여기서 지난 시간에 사용했던 vim 편집기를 이용해서 html, css 파일을 작성할 수도 있지만, vscode를 이용해서 코딩을 하는 것이 훨씬 가독성이 좋으니, open folder 버튼을 클릭해서 방금 만든 practice-instagram 이라는 폴더를 열어줍니다!
+지금까지 유용하게 사용했던 vim 편집기를 이용해서 html, css 파일을 작성할 수도 있지만, vscode를 이용해서 코딩을 하는 것이 훨씬 가독성이 좋으니, open folder 버튼을 클릭해서 방금 만든 practice-instagram 이라는 폴더를 열어줍니다!
 
 그 다음 아래 사진에 표시된 버튼을 이용해서 index.html이라는 파일을 만들어보겠습니다
 
