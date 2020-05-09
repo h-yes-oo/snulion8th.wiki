@@ -662,7 +662,7 @@ request를 보낼 때 항상, url과 method를 함께 보내주는 것을 보았
 ### Update(edit) 구현하기
 **1. index.html에 '더보기'를 클릭하면**
 ![edit1](https://user-images.githubusercontent.com/44080404/81252619-54f82f00-9061-11ea-8cec-8627256531ed.png)
-**2. 각 피드별로 ```home```버튼 옆에 ```edit``` 버튼을 만들고, 이를 누르면**
+**2. 각 피드별로 ```home```버튼 옆에 ```edit``` 버튼을 만들고, 이를 클릭하면**
 ![edit2](https://user-images.githubusercontent.com/44080404/81252621-56c1f280-9061-11ea-8716-135afe4fa267.png)
 **3. title, content를 수정하여 저장할 수 있게끔!**
 ![edit3](https://user-images.githubusercontent.com/44080404/81252624-57f31f80-9061-11ea-8424-e779248a781f.png)
