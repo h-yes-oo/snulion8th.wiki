@@ -331,7 +331,7 @@ $ python manage.py shell
 $ python manage.py runserver
 ```
 
-#### Faker사용!
+### Faker사용!
 <details>
 <summary>시드 데이터를 일일이 만들기 귀찮다면?</summary>
 <br>
