@@ -630,11 +630,10 @@ user4.save()
 마지막으로 admin 페이지에서 `Profile`의 관리도 가능하도록 등록해줍시다.
 
 ```python
-# admin.py
+# accoutns/admin.py
 from django.contrib import admin
-from .models import Feed, Profile   # 추가
+from .models import Profile   # 추가
 
-admin.site.register(Feed)
 admin.site.register(Profile)   # 추가
 ```
 
