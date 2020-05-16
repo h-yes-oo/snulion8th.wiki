@@ -125,7 +125,7 @@ GET 방식의 요청이 들어오면, 함수는 'feedpage/index.html' 경로의 
 
 ## Django Authentication
 
-Django는 기본적으로 **인증 체계(authentication system)**를 내장하고 있습니다. 이 시스템에는 다음과 같은 두 가지 부분이 모두 포함되어있습니다.
+Django는 기본적으로 **인증 체계(authentication system)** 를 내장하고 있습니다. 이 시스템에는 다음과 같은 두 가지 부분이 모두 포함되어있습니다.
 
 - **인증** *authentication*
   - 사용자가 자신이 주장하는 사람이 맞는지 확인한다. *"나 누구인데 확인 좀..."*
