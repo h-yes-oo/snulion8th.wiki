@@ -518,7 +518,7 @@ from django.contrib.auth.models import User
 from accounts.models import Profile
 
 user007 = User.objects.create_user("james", "js@js.com", "00700")
-user.profile
+user007.profile
 ```
 
 <br>
