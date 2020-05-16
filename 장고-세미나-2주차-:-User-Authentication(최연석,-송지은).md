@@ -1164,7 +1164,7 @@ html의 head 부분에 static 을 import 하겠다는 선언과 동시에 link�
 1. 내 정보 수정 페이지를 구현해보세요.
 2. 2주차에 배운 `Faker`를 이용하여 `User` 객체와, 이에 대응하는 `Profile` 객체를 seed로 자동생성할 수 있는 코드를 짜보세요. (`Profile`의 `college`와 `major`에도 `Faker`가 생성한 데이터가 저장되게 해보세요!)
 
-✓ Faker 에 대한 내용은 지난 주 위키내용의 [시드 데이터를 일일이 만들기 귀찮다면?](https://github.com/hyesoo5115/snulion8th/wiki/%EC%9E%A5%EA%B3%A0-%EC%84%B8%EB%AF%B8%EB%82%98-1%EC%A3%BC%EC%B0%A8-:-%EC%9E%A5%EA%B3%A0-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0,-MTV,-CRUD-(%EC%86%A1%EC%A7%80%EC%9D%80,-%EC%9D%B4%EC%9E%AC%EC%9D%80,-%EA%B9%80%EB%AF%BC%EA%B8%B0)#faker%EC%82%AC%EC%9A%A9) 부분을 참고해주세요!
+✓ Faker 에 대한 내용은 지난 주 위키의 [시드 데이터를 일일이 만들기 귀찮다면?](https://github.com/hyesoo5115/snulion8th/wiki/%EC%9E%A5%EA%B3%A0-%EC%84%B8%EB%AF%B8%EB%82%98-1%EC%A3%BC%EC%B0%A8-:-%EC%9E%A5%EA%B3%A0-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0,-MTV,-CRUD-(%EC%86%A1%EC%A7%80%EC%9D%80,-%EC%9D%B4%EC%9E%AC%EC%9D%80,-%EA%B9%80%EB%AF%BC%EA%B8%B0)#faker%EC%82%AC%EC%9A%A9) 부분을 참고해주세요!
 
 ***
 
