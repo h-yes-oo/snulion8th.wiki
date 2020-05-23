@@ -817,8 +817,8 @@ User.add_to_class('follows', models.ManyToManyField('self', through = Follow, re
 
 ...
 class Follow(models.Model): 
-    follow_to = models.ForeignKey(Profile, related_name = 'follow_to', on_delete=models.CASCADE)
-    follow_from = models.ForeignKey(Profile, related_name = 'follow_from', on_delete=models.CASCADE)
+    follow_to = models.ForeignKey(Profile, related_name = 'follow_from', on_delete=models.CASCADE)
+    follow_from = models.ForeignKey(Profile, related_name = 'follow_to', on_delete=models.CASCADE)
 
     def __str__(self):
         return '{} follows {}'.format(self.follow_from, self.follow_to)
@@ -938,7 +938,7 @@ def follow_manager(request, pk):
         (following: {{ feed.author.profile.follow_to.all.count }} / follower: {{ feed.author.profile.follow_from.all.count }})
         {% if user.is_authenticated %}
           {% if request.user != feed.author %}
-            <a href="/feeds/{{ feed.author.id }}/follow">
+            <a href="/accounts/{{ feed.author.id }}/follow">
               {% if request.user.profile not in feed.author.profile.follows.all %}
                   팔로우
               {% else %}
