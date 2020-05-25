@@ -939,7 +939,7 @@ def follow_manager(request, pk):
         {% if user.is_authenticated %}
           {% if request.user != feed.author %}
             <a href="/accounts/{{ feed.author.id }}/follow">
-              {% if request.user.profile not in feed.author.profile.follows.all %}
+              {% if request.user.profile not in feed.author.profile.followed.all %}
                   팔로우
               {% else %}
                   팔로우 취소
