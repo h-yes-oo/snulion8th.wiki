@@ -100,7 +100,6 @@ settings.py에 초록색으로 된 코드 두 줄을 추가해주세요. 이번�
 그 다음에는 저장된 미디어 파일들을 제공해 주는 url들을 추가해 줍니다. 
 ```diff
 <!-- seminar/seminar/urls.py-->
-...python
   from django.contrib import admin
   from django.urls import path
   from django.conf.urls import include
@@ -163,7 +162,7 @@ settings.py에 초록색으로 된 코드 두 줄을 추가해주세요. 이번�
 이제 `view.py`를 수정합니다.
 view에서 이미지 파일은 텍스트와 다르게 `FILES`로 받습니다. 
 
-```python
+```diff
 # seminar/feedpage/views.py
 ...
  def index(request):
