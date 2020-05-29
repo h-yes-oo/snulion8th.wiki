@@ -4,129 +4,214 @@
 >
 > 여기서 정적 파일은 다시 두 가지로 나뉘게 됩니다. 미리 서버에 저장되어 있는 파일 중 개발자가 미리 등록한 파일을 `static`이라고 하며, 서비스의 사용자들이 등록하는 파일을 `media`이라고 합니다. 따라서 우리가 배우는 `정적 파일`은 미리 서버에 저장되어 있는 파일 중 개발자가 미리 등록한 파일이라고 생각하시면 됩니다!
 
-`snulion7th/settings.py`를 살펴봅시다. 끝 부분에 이런 코드를 추가해 주세요. 
-```python
+`seminar/settings.py`의 끝 부분에 초록색으로 된 코드를 추가해 주세요. +는 빼고 추가하셔야 합니다 !! (지난 숙제를 위해 하신 분들도 있을거에요 ! )
+```diff
 ...
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/2.1/howto/static-files/
+  STATIC_URL = '/static/'
++ STATIC_ROOT =  os.path.join(BASE_DIR, 'static')
++ STATICFILES_DIRS = (os.path.join(BASE_DIR, 'seminar', 'static'),) 
 
-STATIC_URL = '/static/'
-STATIC_ROOT =  os.path.join(BASE_DIR, 'static') # 추가
-STATICFILES_DIRS = (
-	os.path.join(BASE_DIR, 'feedpage', 'static'),
-) # 추가
+  LOGIN_REDIRECT_URL = "/feeds/"
 ...
 ```
-이 코드는 마치 `/templates` 폴더처럼 각 앱마다 static 파일들을 담아 놓을 폴더의 이름을 정해 주는 것입니다. 
+이 코드는 `/templates` 폴더와 같이 각 앱마다 static 파일들을 담아 놓을 폴더의 이름을 정해 주는 것입니다. 
 
-이제 `/feedpage` 앱 폴더 바로 아래에 `/static`이라는 폴더를 만들어 줍시다. 그리고 그 아래에 다시 `/feedpage`라는 이름을 가진 폴더를 만들어 줍시다. (템플릿 파일을 만들 때와 같은 이유입니다!)
+이제 `seminar/urls.py`도 수정해줍니다.
 
-그리고 우리 프로젝트의 첫 css 파일을 만들어 봅시다. 방금 만든 `/feedpage` 폴더 안에 `style.css` 파일을 만들어 줍니다. 피드 페이지의 배경 색이 바뀌는지 실험해 봅시다. 
+``` python
+# seminar/urls.py
+from django.conf import settings
+from django.conf.urls.static import static
+
+urlpatterns = [
+    # ... the rest of your URLconf goes here ...
+] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT) # 추가
+```
+
+이제 `/feedpage` 앱 폴더 바로 아래에 `/static`이라는 폴더를 만들어 줍시다. 그리고 그 아래에 다시 `/feedpage`라는 이름을 가진 폴더를 만들어 줍시다. 
+
+즉, `/feedpage/static/feedpage` 폴더를 만들어주세요 !! (/feedpage/templates/feedpage 폴더를 만들 때와 같은 이유입니다!)
+
+그리고 폴더 안에 css 파일을 만들어 봅시다. 방금 만든 `/feedpage` 폴더 안에 `style.css` 파일을 만들어 줍니다. 피드 페이지의 배경 색을 바꿔보겠습니다. css를 이용하여 꾸미는 과제를 하신 분들은 참고만 해주세요 :-)
+
 ```css
-/* ./feedpage/static/feedpage/style.css */
+/* seminar/feedpage/static/feedpage/style.css */
 body  {
 	background-color:  lightgray;
 }
 ```
-만든 css 파일을 html 코드에 연결해 줍시다.  코드 두 줄만 추가해 주면 됩니다. 
-```django
-<!-- ./feedpage/templates/base.html -->
-{% load  staticfiles %} <!-- 파일 맨 상단에 추가 -->
 
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta  charset="utf-8">
-    <title>snulion</title>
-    <link  rel="stylesheet"  href="{% static 'feedpage/style.css' %}" /> <!-- 추가 -->
-  </head>
+만든 css 파일을 `seminar/feedpage/templates/base.html` 에 연결해 줍시다. 초록색 코드를 + 부분만 제외하고 추가해주세요 :-)
+```diff
+/* seminar/feedpage/templates/base.html */
++ {% load  staticfiles %} 
+
+ <!DOCTYPE html>
+ <html>
+   <head>
+     <meta  charset="utf-8">
+     <title>snulion</title>
++     <link  rel="stylesheet"  href="{% static 'feedpage/style.css' %}" />
+   </head>
   ...
 ```
 이제 서버를 켜서 배경 색이 바뀐 것을 확인해 봅시다! 혹시 이미 서버를 켜 두셨다면, 서버를 껐다 다시 켜 주셔야 변경 사항이 반영됩니다. 
-
-배경 색을 바꿔 봅시다. 색깔 이름은 [여기](https://www.w3schools.com/cssref/css_colors.asp)를 참고하실 수도 있고, RGB 컬러를 사용할 수도 있습니다. 
 
 새로고침을 해서 새롭게 바뀐 배경 색을 확인해 봅시다. 혹시 새로고침을 해도 변경사항이 적용되지 않았다면, 브라우저 캐시를 지우고 새로고침을 해보세요.
 (크롬의 개발자 모드가 켜진 상태에서 새로고침 버튼 우클릭 > `캐시 비우기 및 강력 새로고침`)
 
 ### media 파일
-> **media 파일이란?** 사용자가 업로드하는 파일입니다. 구글 드라이브에서 `새로 만들기` > `파일 업로드`를 누르면 나오는 창을 통해서 업로드 하는 경우에 해당합니다. 우리가 저런 창을 띄우는 것은 의외로 어렵지 않습니다! 이미 알고 있는 html tag를 활용하면 간단히 구현할 수 있습니다.
+> **media 파일이란?** 사용자가 업로드하는 파일입니다. 구글 드라이브에서 `새로 만들기` > `파일 업로드`를 누르면 나오는 창을 통해서 업로드 하는 경우에 해당합니다. 
 
-![image](https://user-images.githubusercontent.com/37106318/57562999-77feed00-73d3-11e9-9a78-672c6cfa8afc.png)
+현재 피드에는 텍스트로 된 제목과 내용만 있습니다. 이제 피드를 만들 때 이미지 또한 업로드할 수 있게 코드를 수정해 봅시다. 
 
-피드를 만들 때 이미지를 업로드할 수 있게 코드를 수정해 봅시다. 
-```python
-# ./snulion7th/settings.py
+settings.py에 초록색으로 된 코드 두 줄을 추가해주세요. 이번에도 맨 앞의 +는 빼고 추가해주시면 됩니다.
+
+```diff
+# seminar/seminar/settings.py
 ...
-MEDIA_URL = '/media/'
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+  STATIC_URL = '/static/'
+  STATIC_ROOT =  os.path.join(BASE_DIR, 'static')
+  STATICFILES_DIRS = (
+  	os.path.join(BASE_DIR, 'seminar', 'static'),
+  )
+
++ MEDIA_URL = '/media/'
++ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+  LOGIN_REDIRECT_URL = "/feeds/"
 ```
-`Feed` 모델에 `photo` 필드를 추가해 줍시다. 
-```python
-# ./feedpage/models.py
+`Feed` 모델에 `photo` 필드를 추가해 줍시다. `feedbag/models.py`를 수정하겠습니다.
+
+```diff
+# seminar/feedpage/models.py
 ...
-photo = models.ImageField(blank=True, upload_to='feed_photos')
+ class Feed(models.Model):
+     title = models.CharField(max_length=256)
+     content = models.TextField()
+     created_at = models.DateTimeField(default=timezone.now)
+     updated_at = models.DateTimeField(blank=True, null=True)
+     author = models.ForeignKey(User, null=True, on_delete = models.CASCADE)
+     like_users = models.ManyToManyField(User,blank=True, related_name='like_feeds',through='Like')
++    photo = models.ImageField(blank=True, upload_to='feed_photos')
 ...
 ```
+
 그 다음에는 저장된 미디어 파일들을 제공해 주는 url들을 추가해 줍니다. 
-```
-<!-- ./snilion7th/urls.py 특정 앱 안의 urls.py에 넣지 마세요! -->
+```diff
+<!-- seminar/seminar/urls.py-->
 ...python
-from django.conf import settings # 추가
-from django.conf.urls.static import static # 추가
-...
-urlpatterns +=  static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+  from django.contrib import admin
+  from django.urls import path
+  from django.conf.urls import include
+  import feedpage.views
+  import accounts.views
++ from django.conf import settings
++ from django.conf.urls.static import static
+
+
+  urlpatterns = [
+      path('admin/', admin.site.urls),
+      path('',feedpage.views.index, name='index'),
+      path('feeds/',include('feedpage.urls')),
+      path('accounts/', include('django.contrib.auth.urls')),
+      path('accounts/signup/', accounts.views.signup, name='signup'),
+      path('accounts/mypage/', accounts.views.mypage, name='mypage'),
+      path('accounts/<int:pk>/follow/', accounts.views.follow_manager, name='follow'),
+  ]+ static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+
++ urlpatterns +=  static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 ```
-Django `ImageField`를 사용하기 위해서는, `pillow`라는 파이썬 모듈을 설치해 주셔야 합니다. 반드시 여러분이 Django 개발을 할 때 사용하는 가상환경 내에서 설치해 주세요! 
+장고에서 `ImageField`를 사용하기 위해서는, `pillow`라는 파이썬 모듈을 설치해 주어야 합니다. 
+
+여러분이 Django 개발을 할 때 사용하는 가상환경에 들어와 있는지 꼭 확인한 후, 터미널에 다음 명령을 입력하여 pillow 모듈을 설치합니다.
 ```cmd
 > pip install pillow
 ```
-모델을 수정했으면 해 줘야 하는 일이 있죠! 
-1. 루트 경로에 있는 `db.sqlite3`파일을 삭제한다. 
 
-2. 터미널에 아래 명령어 두 줄을 입력한다. 
+모델을 수정했으니 마이그레이션을 진행하겠습니다.
+1. `db.sqlite3`파일을 삭제하고,
+
+2. 터미널에 아래 명령어를 입력해주세요.
 ```cmd
 > python manage.py makemigrations
 > python manage.py migrate
 ```
-그리고 다시 프론트엔드로 돌아와서, 새 피드를 만들 때 이미지 추가가 가능하게 만들어 줍니다. 
-```django
+
+
+이제 템플릿과 뷰 함수를 수정하여 새 피드를 만들 때 이미지 추가가 가능하게 만들어 줍시다.
+
+`new.html` 템플릿 먼저 수정해줍시다.
+
+```diff
 <!-- ./feedpage/templates/feedpage/new.html -->
 ...
-<form enctype="multipart/form-data"
-  ...
-  <input name="photo" type="file" />
-  ...
+    <h1>new feed</h1>
++   <form enctype="multipart/form-data" action="/feeds/" method="POST">
+      {% csrf_token %}
+      <p>title</p>
+      <input name="title" /> <br />
+      <p>content</p>
+      <input name="content" /> <br />
++     <p>photo</p>
++     <input name="photo" type="file" /> <br />
+      <input type="submit" value="submit" />
+    </form>
+{% endblock content %}
 ```
-view에서 이미지 파일은 텍스트와 다르게 `FILES`로 받습니다. 
-```python
-# ./feedpage/views.py
-...
-# Create your views here.
 
-def  index(request):
-	if request.method ==  'GET': # index
-		feeds =  Feed.objects.all()
-		return  render(request, 'feedpage/index.html', {'feeds': feeds})
-	elif request.method ==  'POST': # create
-		title = request.POST['title']
-		content = request.POST['content']
-		photo =  request.FILES.get('photo', False) # 추가
-		Feed.objects.create(
-			title=title,
-			content=content,
-			author=request.user,
-			photo=photo # 추가
-		)
-		return  redirect('/feeds')
+이제 `view.py`를 수정합니다.
+view에서 이미지 파일은 텍스트와 다르게 `FILES`로 받습니다. 
+
+```python
+# seminar/feedpage/views.py
+...
+ def index(request):
+     if request.method == 'GET':
+         feeds = Feed.objects.all()
+         return render(request,'feedpage/index.html',{'feeds':feeds})
+     elif request.method == 'POST':
+         title = request.POST['title']
+         content = request.POST['content']
++        photo =  request.FILES.get('photo', False)
++        Feed.objects.create(title=title, content=content, author= request.user, photo=photo)
+         return redirect('/feeds')
 ... 
 ```
-저장한 이미지를 웹사이트에서 보여 줍시다. 
-```django
-<!-- ./feedpage/templates/feedpage/show.html -->
+
+이제 저장한 이미지를 템플릿에서 보여 줍시다. `index.html`과 `show.html`를 각각 수정해줍니다.
+
+```diff
+<!-- seminar/feedpage/templates/feedpage/index.html -->
 ...
-{% if  feed.photo %}
-  <img  src="{{ feed.photo.url }}"  alt="">
-{% endif %}
+ {% for feed in feeds %} 
+      <div style="border: 1px solid grey;">
+        <a href="/feeds/{{ feed.id }}/like">{{ feed.like_users.count }} Likes</a>
+        <a href="/feeds/{{ feed.id }}">더보기</a>
+        {% if request.user == feed.author %}    
+          <a href="/feeds/{{ feed.id }}/delete" onclick="return confirm('정말 삭제하시겠습니까?')">삭제</a>
+        {% endif %} 
+        <p>{{ feed.title }}</p>
+        <p>{{ feed.content }}</p>
++       {% if  feed.photo %}
++         <img  src="{{ feed.photo.url }}"  alt="" width="30%" height="20%">
++       {% endif %}
+        <p>작성자:<strong>{{feed.author.username}}</strong>
+...
+```
+
+
+```diff
+<!-- seminar/feedpage/templates/feedpage/show.html -->
+...
+    <div>
+      <a href="/feeds">home</a>
+      <a href="/feeds/{{feed.id}}/edit">edit</a>
+      <p>{{ feed.title }}</p>
+      <p>{{ feed.content }}</p>
++     {% if  feed.photo %}
++       <img  src="{{ feed.photo.url }}"  alt="" width="30%" height="20%">
++     {% endif %}
+    </div>
 ...
 ```
