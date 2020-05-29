@@ -46,13 +46,13 @@ body  {
 /* seminar/feedpage/templates/base.html */
 + {% load  staticfiles %} 
 
- <!DOCTYPE html>
- <html>
-   <head>
-     <meta  charset="utf-8">
-     <title>snulion</title>
+  <!DOCTYPE html>
+  <html>
+    <head>
+      <meta  charset="utf-8">
+      <title>snulion</title>
 +     <link  rel="stylesheet"  href="{% static 'feedpage/style.css' %}" />
-   </head>
+    </head>
   ...
 ```
 이제 서버를 켜서 배경 색이 바뀐 것을 확인해 봅시다! 혹시 이미 서버를 켜 두셨다면, 서버를 껐다 다시 켜 주셔야 변경 사항이 반영됩니다. 
