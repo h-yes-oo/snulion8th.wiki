@@ -44,7 +44,7 @@ body  {
 만든 css 파일을 `seminar/feedpage/templates/base.html` 에 연결해 줍시다. 초록색 코드를 + 부분만 제외하고 추가해주세요 :-)
 ```diff
 /* seminar/feedpage/templates/base.html */
-+ {% load  staticfiles %} 
++ {% load  static %} 
 
   <!DOCTYPE html>
   <html>
