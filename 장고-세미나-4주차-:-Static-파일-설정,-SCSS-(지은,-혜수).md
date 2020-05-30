@@ -241,7 +241,18 @@ Django 개발용 가상환경을 켠 상태에서, 터미널에 다음과 같은
 SASS_PROCESSOR_ENABLED =  True
 SASS_PROCESSOR_ROOT =  os.path.join(BASE_DIR, 'feedpage', 'static')
 ```
-style.css와 같은 위치에 main.scss 파일을 만들어 줍니다. style.css의 코드를 main.scss에 복사해 와 주세요. 일단 배경 색을 바꿔서 main.css가 잘 적용되었는지 확인해 보겠습니다. 
+style.css와 같은 위치에 main.scss 파일을 만들어 줍니다. style.css의 코드를 main.scss에 복사해 와 주세요.
+
+```python
+# feedpage/templates/base.html
+<head>
+...
+{% load static %} 
+{% load sass_tags %} # <-- 추가! 
+<link href="{% sass_src 'feedpage/main.scss' %}" rel="stylesheet" type="text/css" /> # <-- 추가!
+...
+</head>
+```
 
 scss에는 편리한 기능이 아주 많이 있지만, 오늘은 몇 가지만 확인하고 넘어가도록 하겠습니다. <br />
 직접 더 찾아보세요!
