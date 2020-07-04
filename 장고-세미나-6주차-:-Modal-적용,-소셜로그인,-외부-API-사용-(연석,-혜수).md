@@ -281,9 +281,51 @@ new.html안의 내용을 모달 내용으로 변경하고, base.html body 태그
   </body>
 </html>
 ```
+> 201 코드 확인
 
 여전히 정상적으로 동작하네요 :)
 
+<details>
+<summary>TDD로 FEED 수정하기</summary>
+ <img src="https://user-images.githubusercontent.com/42382027/86503973-699d3d00-bdee-11ea-8eb5-691824e05c62.png" width="800">
+
+``` python
+from django.test import TestCase
+from django.test import Client
+from .models import Feed
+import json
+
+class FeedTest(TestCase):
+
+    def test_update(self):
+        feed = Feed.objects.create(title="test_title", content="test_content")
+
+        feed.update_feed("changed_title", "changed_content")
+        
+        assert feed.title is "changed_title"
+        assert feed.content is "changed_content"
+```
+feedpage/test.py에 위 코드를 작성하고 `python manage.py test`를 실행해보면 테스트가 실패합니다.
+이 테스트를 통과하도록 model 또는 view에 로직을 추가해주겠습니다.
+
+간단하게 models.py에 update_feed 함수를 추가해보겠습니다.
+``` python 
+class Feed(models.Model):
+ ...
+
+    def update_feed(self, title, content):
+        self.title = title
+        self.content = content
+...
+
+```
+
+이 다음 다시 테스트를 실행시켜보면 테스트가 성공합니다. 
+이런 방식으로 우리가 원하는 input/output을 정해놓고 실패하는 테스트를 먼저 작성한 뒤, 이 테스트가 성공하도록 main로직을 리팩토링하는 것을 TDD라고 합니다.
+
+TDD는 현업에서도 많이 사용되고 있는 추세이니 관심있는 사람은 django 공식문서를 참고해보세요
+[testing tool](https://docs.djangoproject.com/en/3.0/topics/testing/tools/)
+</details>
 모달을 몇 개 더 사용해보죠.
 현재는 회원가입/로그인 기능도 별도의 페이지로 이동하여 폼을 입력하고 있네요.
 
