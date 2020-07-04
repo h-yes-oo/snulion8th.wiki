@@ -958,6 +958,7 @@ base.html에서 기존에 추가한 a 태그를 삭제하고, 아래쪽의 login
 
 
 ```diff
+<!--base.html-->
 ...
           {% else %}
             <a href="#signupModal" data-toggle="modal">회원가입</a>
@@ -966,6 +967,12 @@ base.html에서 기존에 추가한 a 태그를 삭제하고, 아래쪽의 login
 -           <a href="{% provider_login_url 'naver'%}">네이버 로그인</a>
           {% endif %}
 ...
+```
+
+
+login.html에 다음 코드를 추가해주세요
+
+```diff
           <form action="/accounts/login/?next={{request.path}}" method="post">
             {% csrf_token %}
             <div class="form-group">
