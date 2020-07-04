@@ -9,6 +9,7 @@
 #### 3. 네이버 지도 API 사용하기
 <details>
 <summary>지난 세미나 내용</summary>
+
 ![](https://github.com/demun/FrontEndStudy/raw/master/document/Javascript/images/seongeun_01.jpg)
 
 - **동기 처리 모델 (synchronouse processing model)** 의 경우, <br />
