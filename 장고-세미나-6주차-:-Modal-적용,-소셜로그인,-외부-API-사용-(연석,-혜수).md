@@ -7,6 +7,36 @@
 #### 1. 모달을 이용해서 ajax 요청 보내기 (feed 생성, 회원가입, 로그인)
 #### 2. 소셜로그인(네이버)
 #### 3. 네이버 지도 API 사용하기
+<details>
+<summary>지난 세미나 내용</summary>
+![](https://github.com/demun/FrontEndStudy/raw/master/document/Javascript/images/seongeun_01.jpg)
+
+- **동기 처리 모델 (synchronouse processing model)** 의 경우, <br />
+  브라우저가 요청에 대한 응답이 돌아올 때까지 기다려주는 방식입니다. 커피가 나올 때까지 손님과 종업원이 함께 기다리는 경우죠.
+- **비동기 처리 모델 (asynchronouse processing model)** 의 경우, <br />
+  브라우저가 서버에 데이터를 요청하면, 작업이 완료되는 것을 기다리지 않고 나머지 페이지를 계속해서 로드하고 사용자와의 상호작용을 처리합니다. 커피를 주문하면 진동벨을 받는 경우입니다. 이 경우 종업원은 다른 손님의 주문을 계속 받고, 손님은 하던 일을 하면 됩니다.
+
+비동기 통신에서는 먼저 보낸 요청이라고 먼저 응답을 받는 것은 아닙니다. 이렇게 응답 간에 순서는 상관이 없을 수 있지만, 한 요청과 응답의 관점에서 본다면 분명 순서가 있습니다.<br />
+예를 들면 카페에서 진동벨이 울려야 음료를 받을 수 있는 것처럼 말이죠. 그리고 이 진동벨의 역할을 해주는 것이 바로 Callback function입니다.<br />
+jQuery를 사용하면서 이미 우리는 Callback function을 사용했습니다. Eventhandler를 보면
+
+```javascript
+var callback_fn = function () {
+  // Execute code here when .example-class is clicked
+}
+$('.example-class').on('click', callback_fn)
+
+// es5
+$('.example-class').on('click', function () {
+    // Execute code here when .example-class is clicked
+});
+
+//es6
+$('.example-class').on('click', () => {
+    // Execute code here when .example-class is clicked
+});
+```
+</details>
 
 ---
 ## 1. 모달을 이용해서 Ajax 사용하기
