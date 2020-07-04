@@ -518,8 +518,7 @@ base.html에도 위 html 모달내용을 import 할 수 있도록 include를 작
 이는 우리가 allauth 패키지를 쓰고 있는데 아직 allauth를 사용하지 않고 있기 때문입니다. 다음 파트인 소셜 로그인에서도 필요한 내용이지만, 미리 설치하고 이 오류를 해결해보겠습니다.
 
 ```bash
-$ python manage.py shell
-> pip install django-allauth
+pip install django-allauth
 ```
 
 설치가 다 되면, seminar/settings.py에서 소셜 로그인을 위한 설정을 추가합니다.
