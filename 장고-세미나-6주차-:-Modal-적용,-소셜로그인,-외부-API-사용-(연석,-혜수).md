@@ -928,7 +928,7 @@ INSTALLED_APPS = [
 이런 에러가 뜰 수 있습니다 !! 네이버에서 제공하는 해결방법을 적용해보겠습니다. 개발자 도구를 켠 후, console에 다음 명령어를 입력해보세요
 
 ```bash
-new URL(document.referrer).searchParams.get("redirect_url")
+new URL(document.referrer).searchParams.get("redirect_uri")
 ```
 
 <img width="900" alt="스크린샷 2020-07-03 오전 9 21 42" src="https://user-images.githubusercontent.com/43427306/86431007-8f630d00-bd2e-11ea-8d83-99050903507b.png">
