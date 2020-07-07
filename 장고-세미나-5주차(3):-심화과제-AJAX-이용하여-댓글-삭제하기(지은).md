@@ -115,6 +115,7 @@ def delete_comment(request, id, cid):
 
 기존 댓글들에 대해서만 새로고침 없는 삭제가 작동하고, ajax를 이용하여 방금 막 단 댓글에 대해서는 삭제가 되는 대신
 
+![스크린샷 2020-07-07 오전 11 07 35](https://user-images.githubusercontent.com/44080404/86709611-12e56c80-c055-11ea-9a49-79897a34a41a.png)
 
 
 이런 절망적인 상태,
