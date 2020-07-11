@@ -228,7 +228,7 @@ option_settings:
 
 5) 압축 후 배포합니다.
 
-### 9. 배포 요약
+### 8. 배포 요약
 
 **배포 준비하기**
 
@@ -255,6 +255,87 @@ option_settings:
 **데이터 베이스 연결하기**
 
 4) EB 구성 > 데이터베이스 편집 > mysql 8버전중 최신버전으로 생성
+
+### 9. 보너스! 압축해서 올리는 것조차 귀찮다!(Continuous Delivery)
+
+github actions을 사용하면, 특정 브랜치에 커밋이 생성될 때마다 명령어를 실행할 수 있습니다!
+
+
+**배포 권한을 갖는 IAM 유저 만들기**
+
+1) AWS IAM 페이지로 이동합니다. (IAM은 사용자의 권한의 일부를 가지는 유저를 만들어 주는 서비스입니다.)
+
+2) 왼쪽 메뉴에서 사용자를 선택합니다.
+
+3) 사용자 추가를 누릅니다.
+
+4) 사용자 이름을 넣습니다. (ex insta_deployer)
+
+5) 이 사용자는 아이디/비밀번호로 접근할 계정이 아니기 때문에, 프로그래밍 액세스 방식만 체크합니다. 
+
+6) "다음 권한"을 클릭 후 기존정책직접연결을 클릭합니다.
+
+7) "elasticbeanstalkfullaccess"를 검색 후 체크합니다.
+
+8) "다음 태그", "다음 검토", "사용자 만들기"를 클릭합니다.
+
+9) csv파일을 다운 받거나, 비밀 액세스키 표시를 눌러 값을 확인합니다.
+
+
+**github actions 설정하기**
+
+1) 본인의 snulion github repo로 이동합니다.
+
+2) actions를 클릭합니다.
+
+3) set up a workflow yourself를 클릭합니다.
+
+4) 파일이름을 main.yml에서 deploy.yml로 변경합니다. (이름은 자유)
+
+5) 아래의 내용을 복사 붙여넣기 후 저장합니다. (application_name과 environment_name은 본인의 것에 맞게 수정해주세요)
+
+```yaml
+name: Deploy master
+on:
+  push:
+    branches:
+    - master
+    
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    
+    - name: Checkout source code
+      uses: actions/checkout@v1
+
+    - name: Generate deployment package
+      run: (cd seminar && zip -r ../deploy.zip .)
+    
+    - name: Declare variables
+      id: vars
+      shell: bash
+      run: |
+        echo "GITHUB_SHA: ${GITHUB_SHA}"
+        echo "::set-output name=sha::$(git rev-parse --short HEAD)"
+      
+    - name: Deploy to EB
+      uses: einaregilsson/beanstalk-deploy@v10
+      with:
+        aws_access_key: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        aws_secret_key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        application_name: instagram
+        environment_name: Instagram-test
+        region: ap-northeast-2
+        version_label: ${{ steps.vars.outputs.sha }}
+        deployment_package: deploy.zip
+```
+
+6) repo의 settings 메뉴를 클릭 후 secret을 클릭합니다.
+
+7) new secret를 눌러 AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY에 위에서 만든 iam 유저의 키로 넣고 생성합니다.
+
+8) 새로운 커밋을 만들면, 위 스크립트가 실행되고 eb에 배포됩니다.
 
 ### Reference
 
