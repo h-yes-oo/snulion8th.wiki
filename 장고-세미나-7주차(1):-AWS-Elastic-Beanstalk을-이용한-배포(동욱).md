@@ -112,7 +112,7 @@ EB > 환경 > 3에서 생성한 환경의 이름 클릭 > 업로드 및 배포 >
 
 4의 문제를 해결후 도메인으로 접속해서 개발자도구를 켜보면 css파일과 js파일에 대해 모두 404에러를 확인 할 수 있습니다. 우리가 배포한 EB 환경은 css, js 파일을 따로 접속자에게 제공하고 있지 않기 때문입니다. 
 
-최상위 seminar 폴더로 이동합니다. `python .manage.py collectstatic` 을 입력해서 정적파일을 static 폴더에 모아줍니다. 그 후 압축해서 다시 배포해줍니다.
+최상위 seminar 폴더로 이동합니다. `python manage.py collectstatic` 을 입력해서 정적파일을 static 폴더에 모아줍니다. 그 후 압축해서 다시 배포해줍니다.
 
 (collectstatic 명령어가 static 폴더를 찾을 수없다라는 말로 에러가 발생할 수 있는데, settings.py에서 STATICFILES_DIRS = (os.path.join(BASE_DIR, 'seminar','static'),)를 지워주면 해결할 수 있습니다)
 
